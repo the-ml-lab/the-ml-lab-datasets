@@ -1,7 +1,7 @@
-"""The ML Lab - clustering pure coding example. Run from the clustering/ folder."""
+"""The ML Lab - clustering pure coding example. Run from this folder (tiktok/clustering-teaching/)."""
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
-df = pd.read_csv("../datasets/customers_300.csv")
+df = pd.read_csv("customers_300.csv")
 X = df.values
 X_scaled = StandardScaler().fit_transform(X)
 from sklearn.cluster import AgglomerativeClustering
