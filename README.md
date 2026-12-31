@@ -23,10 +23,10 @@ dataset from the same folder, exactly as shown in the video.
 All datasets are **synthetic** with realistic distributions and fixed seeds.
 They do not describe real people.
 
-## TikTok pure-coding videos: TK01-TK10
+## TikTok pure-coding videos: TK01-TK26
 
 Simple first-time coding videos, following STAR: Situation, Task, Action, Result.
-Regenerate all ten datasets exactly with `tiktok/generate_all.py`.
+Regenerate all twenty-six datasets exactly with `tiktok/generate_all.py`.
 
 | ID | Folder | Video | Result |
 | --- | --- | --- | --- |
@@ -40,6 +40,22 @@ Regenerate all ten datasets exactly with `tiktok/generate_all.py`.
 | TK08 | [TK08-hierarchical-clustering](tiktok/TK08-hierarchical-clustering/) | Hierarchical Clustering: Supermarket Products | 4 families (93/60/80/67); silhouette 0.458 |
 | TK09 | [TK09-save-and-load-model](tiktok/TK09-save-and-load-model/) | Save and Load a Model: Employee Attrition | accuracy 76.4%; new employee risk 91.7% |
 | TK10 | [TK10-gaussian-mixture](tiktok/TK10-gaussian-mixture/) | Gaussian Mixture: Website Visitors | 3 soft groups (170/120/160); silhouette 0.752 |
+| TK11 | [TK11-k-nearest-neighbours](tiktok/TK11-k-nearest-neighbours/) | K-Nearest Neighbours: Gym Plan | accuracy 82.5% |
+| TK12 | [TK12-decision-tree](tiktok/TK12-decision-tree/) | Decision Tree: Credit Approval | accuracy 79.2%; approved caught 66 of 102 |
+| TK13 | [TK13-gradient-boosting](tiktok/TK13-gradient-boosting/) | Gradient Boosting: Subscription Renewal | accuracy 84.3%; renewals caught 202 of 218 |
+| TK14 | [TK14-support-vector-machine](tiktok/TK14-support-vector-machine/) | Support Vector Machine: Email Spam | accuracy 89.1%; spam caught 90 of 117 |
+| TK15 | [TK15-naive-bayes](tiktok/TK15-naive-bayes/) | Naive Bayes: Review Sentiment | accuracy 80.7%; positive caught 196 of 227 |
+| TK16 | [TK16-neural-network](tiktok/TK16-neural-network/) | Neural Network: Customer Purchase | accuracy 75.3%; buyers caught 119 of 163 |
+| TK17 | [TK17-adaboost](tiktok/TK17-adaboost/) | AdaBoost: Equipment Failure | accuracy 78.4%; failures caught 42 of 77 |
+| TK18 | [TK18-xgboost](tiktok/TK18-xgboost/) | XGBoost: House Sale | accuracy 77.1%; quick sales caught 140 of 186 |
+| TK19 | [TK19-voting-classifier](tiktok/TK19-voting-classifier/) | Voting Classifier: Bank Subscription | voting accuracy 76.6%; best single 76.9% |
+| TK20 | [TK20-optics](tiktok/TK20-optics/) | OPTICS: Parcel Pickup Points | 4 zones (127, 104, 116, 133), 70 noise, silhouette 0.689 |
+| TK21 | [TK21-birch](tiktok/TK21-birch/) | BIRCH: Online Shoppers | 4 groups (262, 200, 159, 279), silhouette 0.515 |
+| TK22 | [TK22-affinity-propagation](tiktok/TK22-affinity-propagation/) | Affinity Propagation: Neighbourhoods | 4 groups (89, 86, 69, 76), silhouette 0.414 |
+| TK23 | [TK23-bisecting-k-means](tiktok/TK23-bisecting-k-means/) | Bisecting K-Means: Library Users | 4 groups (187, 151, 117, 145), silhouette 0.531 |
+| TK24 | [TK24-fuzzy-c-means](tiktok/TK24-fuzzy-c-means/) | Fuzzy C-Means: Weather Days | 3 soft groups (179, 143, 178), 50 soft days |
+| TK25 | [TK25-self-organising-map](tiktok/TK25-self-organising-map/) | Self-Organising Map: Household Energy | 9 map cells, biggest 147 evening homes |
+| TK26 | [TK26-hdbscan](tiktok/TK26-hdbscan/) | HDBSCAN: Restaurant Locations | 4 areas (159, 118, 131, 65), 127 noise, silhouette 0.747 |
 
 TK05 is synthetic teaching data, not medical advice.
 
