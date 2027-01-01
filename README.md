@@ -20,8 +20,8 @@ CSV, the beginner Python code, and a README with columns, run instructions
 and the expected result. Run the code from inside the folder - it loads the
 dataset from the same folder, exactly as shown in the video.
 
-All datasets are **synthetic** with realistic distributions and fixed seeds.
-They do not describe real people.
+TikTok datasets are **synthetic** with realistic distributions and fixed seeds.
+They do not describe real people. YouTube YT13-YT22 use public teaching datasets.
 
 ## TikTok pure-coding videos: TK01-TK26
 
@@ -74,24 +74,32 @@ python TK01_logistic_regression.py
 videos: K-Means, elbow + silhouette, DBSCAN, hierarchical clustering,
 Gaussian mixture (BIC), mean shift and spectral clustering.
 
-## YouTube classification videos: YT17-YT22
-
-Datasets and runnable Python code for the YouTube classification series. See [youtube/README.md](youtube/README.md) for the full index.
+## YouTube classification videos: YT11-YT22
 
 | ID | Folder | Video | Result |
-|---|---|---|---|
-| YT17 | [YT17-support-vector-machine](youtube/YT17-support-vector-machine/) | Support Vector Machine | accuracy 97.4% (111/114) |
-| YT18 | [YT18-naive-bayes](youtube/YT18-naive-bayes/) | Naive Bayes | accuracy 84.6% (55/65) |
-| YT19 | [YT19-neural-network](youtube/YT19-neural-network/) | Neural Network | accuracy 98.1% (353/360) |
-| YT20 | [YT20-adaboost](youtube/YT20-adaboost/) | AdaBoost | accuracy 96.5% (110/114) |
-| YT21 | [YT21-xgboost-lightgbm](youtube/YT21-xgboost-lightgbm/) | XGBoost vs LightGBM | XGBoost 95.6% (109/114); LightGBM 94.7% (108/114) |
-| YT22 | [YT22-choosing-right-classifier](youtube/YT22-choosing-right-classifier/) | Choosing the Right Classifier | see folder README |
+| --- | --- | --- | --- |
+| YT11 | [YT11-logistic-regression](youtube/YT11-logistic-regression/) | Ep 11 Logistic Regression | weight 0.91, accuracy 0.8 |
+| YT12 | [YT12-k-nearest-neighbours](youtube/YT12-k-nearest-neighbours/) | Ep 12 K-Nearest Neighbours | K=5 apple 60% |
+| YT13 | [YT13-decision-trees](youtube/YT13-decision-trees/) | Ep 13 Decision Trees | accuracy 0.9123 |
+| YT14 | [YT14-ensemble-learning](youtube/YT14-ensemble-learning/) | Ep 14 Ensemble Learning | voting accuracy 0.9649 |
+| YT15 | [YT15-random-forests](youtube/YT15-random-forests/) | Ep 15 Random Forests | accuracy 0.9474 |
+| YT16 | [YT16-gradient-boosting](youtube/YT16-gradient-boosting/) | Ep 16 Gradient Boosting | accuracy 0.9561 |
+| YT17 | [YT17-support-vector-machine](youtube/YT17-support-vector-machine/) | Ep 17 SVM | accuracy 0.982 |
+| YT18 | [YT18-naive-bayes](youtube/YT18-naive-bayes/) | Ep 18 Naive Bayes | accuracy 0.968 |
+| YT19 | [YT19-neural-network](youtube/YT19-neural-network/) | Ep 19 Neural Network | accuracy 98.0% |
+| YT20 | [YT20-adaboost](youtube/YT20-adaboost/) | Ep 20 AdaBoost | accuracy 96.5% |
+| YT21 | [YT21-xgboost-lightgbm](youtube/YT21-xgboost-lightgbm/) | Ep 21 XGBoost/LightGBM | LightGBM 0.9649 |
+| YT22 | [YT22-choosing-right-classifier](youtube/YT22-choosing-right-classifier/) | Ep 22 Choosing Right Classifier | Logistic/SVM 0.9825 best |
 
-## YouTube, Instagram and Facebook
+YT11-YT12 are made-up teaching examples matching the videos. YT13-YT22 use
+standard public scikit-learn teaching datasets, not synthetic data;
+teaching examples only, not medical tools.
 
-Datasets and code for YouTube (YT01, YT02, ...), Instagram (IN01, IN02, ...)
-and Facebook (FB01, FB02, ...) coding videos will appear in the `youtube/`,
-`instagram/` and `facebook/` folders, one folder per video.
+## Instagram and Facebook
+
+Datasets and code for Instagram (IN01, IN02, ...) and Facebook
+(FB01, FB02, ...) coding videos will appear in the `instagram/` and
+`facebook/` folders, one folder per video.
 
 ## Licence
 
