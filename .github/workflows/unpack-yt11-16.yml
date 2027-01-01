@@ -1,0 +1,78 @@
+name: Unpack YT11-YT16
+on:
+  push:
+    paths:
+      - the-ml-lab-datasets-repo.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and commit
+        run: |
+          python3 - <<'PY'
+          import zipfile, shutil, re
+          from pathlib import Path
+          names=['YT11-logistic-regression','YT12-k-nearest-neighbours','YT13-decision-trees','YT14-ensemble-learning','YT15-random-forests','YT16-gradient-boosting']
+          z=Path('the-ml-lab-datasets-repo.zip')
+          assert z.exists(), 'zip missing'
+          out=Path('/tmp/unpack'); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
+          with zipfile.ZipFile(z) as f:
+              print('\n'.join(f.namelist()))
+              f.extractall(out)
+          for name in names:
+              cands=[p for p in out.rglob(name) if p.is_dir()]
+              assert cands, f'missing {name}'
+              cands.sort(key=lambda p:(p.parent.name!='youtube', len(p.parts)))
+              src=cands[0]; dst=Path('youtube')/name
+              if dst.exists(): shutil.rmtree(dst)
+              shutil.copytree(src,dst)
+              files=[str(p.relative_to(dst)) for p in dst.rglob('*') if p.is_file()]
+              print(name, files)
+              assert any(Path(f).name.lower().startswith('readme') for f in files), f'no README {name}'
+              assert any(f.endswith('.py') for f in files), f'no code {name}'
+              assert any(Path(f).suffix.lower() in {'.csv','.xlsx','.xls','.json','.parquet','.txt','.data'} for f in files), f'no dataset {name}'
+          readmes=list(out.rglob('README.md'))
+          def pick(cond):
+              c=[p for p in readmes if cond(p)]
+              c.sort(key=lambda p:len(p.parts))
+              return c[0].read_text(errors='ignore') if c else ''
+          yt_new=pick(lambda p:p.parent.name=='youtube')
+          root_new=pick(lambda p:p.parent.name!='youtube' and not any(x in p.parts for x in names) and 'tiktok' not in p.parts)
+          yt_cur=Path('youtube/README.md').read_text(); root_cur=Path('README.md').read_text()
+          def rows(text,prefix):
+              r=[]
+              for line in text.splitlines():
+                  if line.strip().startswith('|') and re.search(r'YT1[1-6]\b',line):
+                      if prefix: line=line.replace('](YT','](youtube/YT')
+                      else: line=line.replace('](youtube/YT','](YT')
+                      r.append(line)
+              return r
+          def merge(cur,new,prefix):
+              if new and all(f'YT{i}' in new for i in range(11,23)) and (prefix is False or all(x in new for x in ['TK01','TK26','clustering-teaching','instagram','facebook'])):
+                  return new
+              src_rows=rows(new,prefix) or rows(yt_new,prefix) or rows(root_new,prefix)
+              assert len(src_rows)>=6, f'README rows found {src_rows}'
+              lines=cur.splitlines()
+              if 'YT11' not in cur:
+                  idx=next(i for i,l in enumerate(lines) if 'YT17' in l and l.strip().startswith('|'))
+                  lines[idx:idx]=src_rows[:6]
+              text='\n'.join(lines)+'\n'
+              text=text.replace('YT17\u2013YT22','YT11\u2013YT22').replace('YT17-YT22','YT11-YT22')
+              return text
+          Path('youtube/README.md').write_text(merge(yt_cur,yt_new,False))
+          Path('README.md').write_text(merge(root_cur,root_new,True))
+          for p,t in [('youtube/README.md',Path('youtube/README.md').read_text()),('README.md',Path('README.md').read_text())]:
+              assert all(f'YT{i}' in t for i in range(11,23)), p
+          assert all(x in Path('README.md').read_text() for x in ['TK01','TK26','clustering-teaching','instagram','facebook'])
+          z.unlink(); Path('.github/workflows/unpack-yt11-16.yml').unlink()
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Add YT11-YT16 classification datasets and code"
+          git push
