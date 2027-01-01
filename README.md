@@ -74,6 +74,19 @@ python TK01_logistic_regression.py
 videos: K-Means, elbow + silhouette, DBSCAN, hierarchical clustering,
 Gaussian mixture (BIC), mean shift and spectral clustering.
 
+## YouTube classification videos: YT17-YT22
+
+Datasets and runnable Python code for the YouTube classification series. See [youtube/README.md](youtube/README.md) for the full index.
+
+| ID | Folder | Video | Result |
+|---|---|---|---|
+| YT17 | [YT17-support-vector-machine](youtube/YT17-support-vector-machine/) | Support Vector Machine | accuracy 97.4% (111/114) |
+| YT18 | [YT18-naive-bayes](youtube/YT18-naive-bayes/) | Naive Bayes | accuracy 84.6% (55/65) |
+| YT19 | [YT19-neural-network](youtube/YT19-neural-network/) | Neural Network | accuracy 98.1% (353/360) |
+| YT20 | [YT20-adaboost](youtube/YT20-adaboost/) | AdaBoost | accuracy 96.5% (110/114) |
+| YT21 | [YT21-xgboost-lightgbm](youtube/YT21-xgboost-lightgbm/) | XGBoost vs LightGBM | XGBoost 95.6% (109/114); LightGBM 94.7% (108/114) |
+| YT22 | [YT22-choosing-right-classifier](youtube/YT22-choosing-right-classifier/) | Choosing the Right Classifier | see folder README |
+
 ## YouTube, Instagram and Facebook
 
 Datasets and code for YouTube (YT01, YT02, ...), Instagram (IN01, IN02, ...)
